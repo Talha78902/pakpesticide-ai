@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PakPesticide AI — Pakistan Pesticide Information Platform</title>
+  <meta name="description" content="Pakistan pesticide intelligence platform: active ingredients, chemical groups, commercial products, companies, alternatives and AI advisory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-inner">
+      <span>☘ Pakistan's Largest Pesticide Information & Advisory Platform</span>
+      <div class="top-links"><span>🌿 For Farmers, By Farmers</span><span>|</span><span>ⓘ Help Center</span><span>|</span><span>📱 Download App</span></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="#home" aria-label="PakPesticide AI Home">
+        <img src="/assets/logo.svg" alt="PakPesticide AI logo" />
+        <span><b>PakPesticide AI</b><small>Crop Protection, Our Priority</small></span>
+      </a>
+      <div class="global-search">
+        <input id="globalSearch" placeholder="Search by Product, Active Ingredient, Pest, Crop, Company..." />
+        <button id="globalSearchBtn">Search</button>
+      </div>
+      <div class="header-actions">
+        <button class="country">🇵🇰 Pakistan (PK)⌄</button>
+        <button class="cart" title="Demo cart">🛒<i>0</i></button>
+        <button class="login">Login</button>
+        <button class="register">Register</button>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <div class="container nav-row">
+        <a class="active" href="#home">⌂ Home</a>
+        <a href="#ingredients">⚗ Active Ingredients⌄</a>
+        <a href="#products">Products⌄</a>
+        <a href="#pests">Pests</a>
+        <a href="#diseases">Diseases</a>
+        <a href="#companies">Companies</a>
+        <a href="#tools">Compare</a>
+        <a href="#" onclick="openChat('Explain pesticide alternatives in Pakistan');return false;">AI Assistant</a>
+        <a href="#knowledge">Knowledge Center</a>
+        <a href="#news">News & Updates</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero-preview">
+      <div class="hero-bg"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1>Pakistan’s Most Comprehensive <span>Pesticide</span> Information Platform</h1>
+          <p>Find, compare and get AI-powered advice on pesticides, active ingredients, pests, diseases and crop protection.</p>
+          <div class="hero-search-panel">
+            <div class="search-tabs">
+              <button class="active" data-tab="Products">▣ Products</button>
+              <button data-tab="Active Ingredients">⚗ Active Ingredients</button>
+              <button data-tab="Pests">☼ Pests</button>
+              <button data-tab="Diseases">♨ Diseases</button>
+              <button data-tab="Crops">♧ Crops</button>
+              <button data-tab="Companies">▤ Companies</button>
+            </div>
+            <div class="search-row">
+              <input id="searchInput" placeholder="Search by product name, active ingredient, company..." />
+              <button id="searchBtn">Search</button>
+            </div>
+            <div class="popular-searches">
+              <span>Popular Searches:</span>
+              <button data-q="Imidacloprid">Imidacloprid</button>
+              <button data-q="Lambda Cyhalothrin">Lambda Cyhalothrin</button>
+              <button data-q="Tebuconazole">Tebuconazole</button>
+              <button data-q="Glyphosate">Glyphosate</button>
+              <button data-q="Mancozeb">Mancozeb</button>
+            </div>
+          </div>
+        </div>
+        <div id="heroStats" class="hero-stats"></div>
+      </div>
+    </section>
+
+    <section class="category-band">
+      <div class="container">
+        <div id="categories" class="category-row"></div>
+      </div>
+    </section>
+
+
+
+    <section id="databaseStatus" class="database-status-section">
+      <div class="container database-status-card">
+        <div>
+          <span class="label">Master Database</span>
+          <h2>Official DPP Data Import Ready</h2>
+          <p id="databaseStatusText">Loading database status...</p>
+        </div>
+        <div id="databaseStatusStats" class="database-status-stats"></div>
+      </div>
+    </section>
+
+    <section id="resultsWrap" class="results-wrap hidden">
+      <div class="container">
+        <div class="section-title small-title">
+          <div><h2 id="resultsTitle">Results</h2><p id="resultsSub">Search results will appear here.</p></div>
+          <button id="clearBtn" class="outline-btn">Clear</button>
+        </div>
+        <div id="results" class="results-grid"></div>
+      </div>
+    </section>
+
+    <section class="dashboard-row-section">
+      <div class="container dashboard-grid">
+        <div class="panel top-ingredients-panel">
+          <div class="panel-head"><h3>Top Active Ingredients</h3><button data-q="Imidacloprid" class="view-link">View All</button></div>
+          <div id="ingredientList" class="ingredient-cards"></div>
+        </div>
+        <div class="panel featured-products-panel">
+          <div class="panel-head"><h3>Featured Products</h3><button data-q="Products" class="view-link">View All</button></div>
+          <div id="featuredProducts" class="featured-products"></div>
+        </div>
+        <div id="pests" class="panel pest-panel">
+          <div class="panel-head"><h3>Pest Identification</h3><button data-q="Whitefly" class="view-link">View All</button></div>
+          <div id="pestPreview" class="pest-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="quick-tools-section">
+      <div class="container">
+        <div id="actionTools" class="action-tools"></div>
+      </div>
+    </section>
+
+    <section id="companies" class="companies-strip">
+      <div class="container panel">
+        <div class="panel-head"><h3>Our Partner Companies</h3><span class="note">Click a company to show its product portfolio</span></div>
+        <div id="companyGrid" class="company-row"></div>
+      </div>
+    </section>
+
+    <section id="ingredients" class="section">
+      <div class="container">
+        <div class="section-title"><span>Core Structure</span><h2>Active Ingredient → Chemical Group → Commercial Products</h2><p>This structure powers alternatives, comparison, resistance management and company product discovery.</p></div>
+        <div id="hierarchy" class="hierarchy-grid"></div>
+      </div>
+    </section>
+
+    <section id="products" class="section white-section">
+      <div class="container">
+        <div class="section-title with-filters"><div><span>Product Database</span><h2>Commercial products with images and chemistry mapping</h2></div><div id="filters" class="filters"></div></div>
+        <div id="productsGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section tools-deep">
+      <div class="container tools-grid">
+        <div class="panel tool-panel">
+          <span class="label">Smart Tool</span>
+          <h2>Find Alternative Product</h2>
+          <p>Choose a product and see same active ingredient, same chemical group and rotation options.</p>
+          <div class="form-row"><select id="altSelect"></select><button id="altBtn">Find</button></div>
+          <div id="altOutput"></div>
+        </div>
+        <div class="panel tool-panel">
+          <span class="label">Comparison Engine</span>
+          <h2>Compare Two Products</h2>
+          <p>Compare formulation, active ingredient, chemical group, company, targets and crops.</p>
+          <div class="form-row compare"><select id="compareA"></select><select id="compareB"></select><button id="compareBtn">Compare</button></div>
+          <div id="compareOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diseases" class="section white-section">
+      <div class="container">
+        <div class="section-title"><span>Pest & Disease Library</span><h2>Identify crop problems and connected chemistry</h2></div>
+        <div class="library"><div><h3>Common Pests</h3><div id="pestGrid" class="mini-grid"></div></div><div><h3>Common Diseases</h3><div id="diseaseGrid" class="mini-grid"></div></div></div>
+      </div>
+    </section>
+
+    <section id="knowledge" class="section">
+      <div class="container">
+        <div class="section-title"><span>Safety & Resistance</span><h2>Built-in pesticide safety reminders</h2></div>
+        <div id="safetyGrid" class="safety-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="chatPanel" class="chat-panel hidden">
+    <div class="chat-head"><div><b>PakPesticide AI Assistant</b><small>Ask about pesticides, crops, pests or diseases</small></div><button id="chatClose">×</button></div>
+    <div class="chat-suggest"><button data-chat="What pests does Imidacloprid control?">Imidacloprid</button><button data-chat="Alternatives for Confidor 200 SL">Alternatives</button><button data-chat="Compare Lambda Cyhalothrin and Cypermethrin">Compare</button><button data-chat="Safe pesticide for vegetables">Safety</button></div>
+    <div id="chatMessages" class="chat-msgs"><div class="msg bot"><span>🌿</span><p>Hello! I’m PakPesticide AI Assistant. Ask me anything about active ingredients, commercial products, alternatives, pests, diseases or resistance management.</p></div></div>
+    <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask anything about pesticides..." /><button>➤</button></form>
+  </aside>
+  <button id="chatOpen" class="chat-open">💬 <b>PakPesticide AI Assistant</b></button>
+
+  <footer id="news">
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand"><img src="/assets/logo.svg" alt="PakPesticide AI logo" /><span><b>PakPesticide AI</b><small>Crop Protection Intelligence</small></span></a><p>This is a demo/starter database. Before launch, verify every product, registration, dose, PHI, REI and label from official Pakistan records and product labels.</p></div>
+      <div><h4>Platform</h4><a href="#ingredients">Ingredients</a><a href="#products">Products</a><a href="#tools">Tools</a></div>
+      <div><h4>Advisory</h4><a href="#pests">Pests</a><a href="#diseases">Diseases</a><a href="#companies">Companies</a></div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

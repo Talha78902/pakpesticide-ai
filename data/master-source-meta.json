@@ -1,0 +1,11 @@
+{
+  "sourceName": "Department of Plant Protection Pakistan",
+  "officialPage": "https://plantprotection.gov.pk/services/pesticide-registration/list-of-registered-pesticides-in-pakistan/",
+  "officialExcel": "https://plantprotection.gov.pk/wp-content/uploads/2025/02/REGISTERED-PRODUCT-LIST-FORM-1-16-17-Update-30.01.2025..xlsx",
+  "status": "Importer installed. Run npm run import:dpp to build the master database from the official DPP Excel file.",
+  "importedAt": null,
+  "importedProducts": 0,
+  "importedCompanies": 0,
+  "importedIngredients": 0,
+  "importedChemicalGroups": 0
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120">
+<rect width="320" height="120" rx="22" fill="#ffffff"/>
+<rect x="8" y="8" width="304" height="104" rx="18" fill="#f8fffa" stroke="#dbeee0"/>
+<circle cx="58" cy="60" r="34" fill="#0f766e" opacity=".12"/>
+<circle cx="58" cy="60" r="25" fill="#0f766e"/>
+<path d="M48 69c20-2 34-14 39-33-20 2-35 13-39 33z" fill="#fff" opacity=".92"/>
+<path d="M48 69c-2-14-10-24-23-30 1 16 9 26 23 30z" fill="#fff" opacity=".78"/>
+<text x="100" y="56" font-family="Arial, sans-serif" font-size="28" font-weight="900" fill="#0f766e">SOL</text>
+<text x="100" y="82" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#435345">Solvay Private Limited</text>
+</svg>

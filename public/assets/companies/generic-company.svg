@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="120" viewBox="0 0 220 120">
+  <rect width="220" height="120" rx="28" fill="#eefbf2"/>
+  <rect x="22" y="30" width="176" height="60" rx="18" fill="#0f8f3c" opacity=".14"/>
+  <circle cx="62" cy="60" r="24" fill="#0f8f3c"/>
+  <path d="M54 60c10-18 25-18 33-6-12-2-22 2-33 6z" fill="#fff"/>
+  <text x="100" y="56" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#0f5132">Pakistan</text>
+  <text x="100" y="74" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#0f5132">Company</text>
+</svg>
